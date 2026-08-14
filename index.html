@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#064e2a">
+<title>Solin Beans — Marketplace & Seller Dashboard</title>
+<style>
+:root{--green:#064e2a;--green2:#0b6b3b;--cream:#f7f5ef;--gold:#c9a227;--ink:#17211b;--muted:#6b756e;--card:#fff;--line:#e7ebe7;--danger:#c0392b;--shadow:0 12px 35px rgba(9,45,27,.08)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--ink);background:#f4f7f4}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;height:76px;display:flex;align-items:center;gap:18px;padding:0 20px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--green);font-size:20px}.brand img{width:48px;height:48px}.navlinks{display:flex;gap:7px;margin-left:auto}.nav button,.tab{border:0;background:transparent;padding:10px 13px;border-radius:12px;color:#48534c;font-weight:700}.nav button:hover,.tab.active{background:#edf5ef;color:var(--green)}.pill{background:var(--green);color:#fff;border-radius:999px;padding:10px 15px;border:0;font-weight:800}
+main{max-width:1200px;margin:auto;padding:24px 20px 70px}.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;background:linear-gradient(135deg,#fff 0%,#eef7f0 100%);border:1px solid var(--line);border-radius:28px;padding:40px;box-shadow:var(--shadow)}.hero h1{font-size:clamp(36px,6vw,66px);line-height:1;margin:0 0 18px;color:var(--green)}.hero p{font-size:18px;color:var(--muted);line-height:1.7}.hero img{width:100%;max-height:300px;object-fit:contain}.actions{display:flex;gap:10px;flex-wrap:wrap}.primary{background:var(--green);color:#fff;border:0;padding:13px 18px;border-radius:13px;font-weight:800}.secondary{background:#fff;color:var(--green);border:1px solid #cdd9d0;padding:13px 18px;border-radius:13px;font-weight:800}
+.section{margin-top:34px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:15px}.section h2{margin:0;font-size:28px}.muted{color:var(--muted)}.search{width:100%;max-width:350px;border:1px solid var(--line);background:#fff;border-radius:13px;padding:12px 14px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.04)}.productimg{height:190px;background:#edf3ee;display:flex;align-items:center;justify-content:center}.productimg img{width:100%;height:100%;object-fit:cover}.productbody{padding:16px}.productbody h3{margin:0 0 6px}.price{font-weight:900;color:var(--green);font-size:20px}.small{font-size:13px}.cartbar{position:fixed;right:22px;bottom:22px;background:var(--green);color:#fff;border:0;border-radius:18px;padding:14px 18px;font-weight:900;box-shadow:0 15px 30px rgba(6,78,42,.3);z-index:60}
+.admin{display:none}.admin.show{display:block}.store.hide{display:none}.dash{display:grid;grid-template-columns:240px 1fr;gap:18px}.side{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;height:max-content;position:sticky;top:96px}.side button{width:100%;text-align:left;border:0;background:transparent;padding:12px;border-radius:11px;font-weight:800;color:#4d5951}.side button.active,.side button:hover{background:#edf5ef;color:var(--green)}.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;min-height:560px}.panelview{display:none}.panelview.active{display:block}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{padding:18px;border:1px solid var(--line);border-radius:16px;background:#fbfcfb}.stat strong{font-size:25px;display:block;color:var(--green)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field input,.field textarea,.field select{border:1px solid #d9e1db;border-radius:12px;padding:11px 12px;background:#fff}.field textarea{min-height:110px;resize:vertical}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.table{width:100%;border-collapse:collapse}.table th,.table td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left}.danger{color:var(--danger)}.notice{padding:13px 15px;border-radius:13px;background:#f2f8f3;border:1px solid #d8e9dc;color:#355441;margin:12px 0}.preview{border:1px dashed #cfdad1;border-radius:15px;padding:15px;background:#fafcfa}.toggle{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}.modal.show{display:flex}.modalbox{background:#fff;width:min(520px,100%);border-radius:22px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.25)}
+footer{margin-top:45px;padding:30px 0;color:var(--muted);text-align:center;border-top:1px solid var(--line)}
+body.dark{--cream:#0e1511;--ink:#eaf1ec;--muted:#a8b3ab;--card:#15201a;--line:#26362c;background:#0b120e}.dark .top,.dark .hero,.dark .side,.dark .panel,.dark .card,.dark .modalbox,.dark .stat,.dark .field input,.dark .field textarea,.dark .field select,.dark .preview,.dark .secondary{background:#15201a;color:var(--ink)}.dark .hero{background:linear-gradient(135deg,#15201a,#102a1c)}.dark .nav button{color:#b9c5bd}.dark .secondary{border-color:#385040}.dark .search{background:#15201a;color:#fff;border-color:#385040}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding:28px}.products{grid-template-columns:repeat(2,1fr)}.dash{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:6px}.side button{min-width:max-content}.stats{grid-template-columns:repeat(2,1fr)}.navlinks button:not(.keep){display:none}}
+@media(max-width:560px){main{padding:14px 12px 60px}.nav{padding:0 12px}.products{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero h1{font-size:40px}.hero{padding:22px}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="top"><nav class="nav">
+<div class="brand"><img id="brandLogo" src="logo.svg"><span>Solin Beans</span></div>
+<div class="navlinks">
+<button class="keep" onclick="showStore()">Toko</button><button class="keep" onclick="showAdmin()">Seller Dashboard</button>
+<button class="keep" onclick="toggleDark()">◐</button><button class="pill keep" onclick="openCart()">Keranjang <span id="cartCount">0</span></button>
+</div>
+</nav></header>
+
+<main>
+<section class="store" id="store">
+<div class="hero">
+<div><div class="small" style="letter-spacing:3px;font-weight:900;color:#8b6d16">COFFEE FROM HOME</div><h1 id="heroTitle">Kopi dari Rumah,<br>untuk Pulang.</h1><p id="heroText">Solin Beans hadir dari cerita keluarga, diracik dengan rasa yang hangat dan dibuat untuk menemani setiap perjalanan.</p><div class="actions"><button class="primary" onclick="scrollToMenu()">Belanja Sekarang</button><button class="secondary" onclick="showAdmin()">Kelola Toko</button></div></div>
+<img id="heroImage" src="logo.svg" alt="Solin Beans">
+</div>
+<div class="section"><div class="sectionhead"><div><h2>Menu Solin Beans</h2><div class="muted">Pilih kopi favoritmu.</div></div><input class="search" id="search" placeholder="Cari menu..." oninput="renderProducts()"></div><div class="products" id="products"></div></div>
+<div class="section"><div class="card" style="padding:24px"><h2 style="margin-top:0">Kenapa Solin Beans?</h2><div class="formgrid"><div><b>☕ Fresh & konsisten</b><p class="muted">Menu dan harga dapat dikelola langsung dari dashboard.</p></div><div><b>🏠 Cerita keluarga</b><p class="muted">Brand dibangun dengan identitas rumah dan kebersamaan.</p></div><div><b>🛍️ Marketplace-ready</b><p class="muted">Keranjang, checkout, katalog, promo, dan data pesanan siap dikembangkan.</p></div><div><b>📊 Seller dashboard</b><p class="muted">Kelola produk, gambar, konten, pesanan, dan laporan.</p></div></div></div></div>
+</section>
+
+<section class="admin" id="admin">
+<div class="dash">
+<aside class="side">
+<button class="active" onclick="adminTab('overview',this)">📊 Ringkasan</button>
+<button onclick="adminTab('products',this)">☕ Produk & Menu</button>
+<button onclick="adminTab('content',this)">🖼️ Tampilan Web</button>
+<button onclick="adminTab('orders',this)">🛒 Pesanan</button>
+<button onclick="adminTab('finance',this)">💰 Keuangan</button>
+<button onclick="adminTab('settings',this)">⚙️ Pengaturan</button>
+<button onclick="showStore()">← Lihat Toko</button>
+</aside>
+<section class="panel">
+<div id="overview" class="panelview active"><h1>Seller Dashboard</h1><p class="muted">Pusat kendali Solin Beans. Semua perubahan tersimpan di browser perangkat ini.</p><div class="stats"><div class="stat">Penjualan<strong>Rp 1.250.000</strong><span class="small">+12% minggu ini</span></div><div class="stat">Pesanan<strong id="orderStat">8</strong><span class="small">perlu diproses</span></div><div class="stat">Produk<strong id="productStat">3</strong><span class="small">aktif</span></div><div class="stat">Pelanggan<strong>126</strong><span class="small">total</span></div></div><div class="notice">💡 Tip: buka <b>Produk & Menu</b> untuk mengganti foto, nama, harga, stok, dan deskripsi produk tanpa mengubah kode.</div><h3>Aktivitas terbaru</h3><table class="table"><tr><th>Aktivitas</th><th>Status</th><th>Waktu</th></tr><tr><td>Pesanan #SB-1008</td><td>Diproses</td><td>10 menit lalu</td></tr><tr><td>Produk “Kopi Susu Aren” diperbarui</td><td>Berhasil</td><td>1 jam lalu</td></tr><tr><td>Pelanggan baru</td><td>+3</td><td>Hari ini</td></tr></table></div>
+
+<div id="products" class="panelview"><div class="sectionhead"><div><h1 style="margin:0">Produk & Menu</h1><p class="muted">Atur isi katalog yang tampil di halaman toko.</p></div><button class="primary" onclick="openProductModal()">+ Tambah Produk</button></div><div id="productAdminList"></div></div>
+
+<div id="content" class="panelview"><h1>Editor Tampilan Web</h1><p class="muted">Ubah tulisan dan gambar halaman utama.</p><div class="formgrid"><label class="field"><span>Judul hero</span><input id="setHeroTitle"></label><label class="field"><span>Subjudul / deskripsi</span><textarea id="setHeroText"></textarea></label><label class="field full"><span>Gambar hero</span><input id="heroUpload" type="file" accept="image/*" onchange="uploadHero(event)"></label><div class="field full"><span>Preview gambar</span><div class="preview"><img id="heroPreview" src="logo.svg" style="max-width:320px;width:100%;max-height:180px;object-fit:contain"></div></div></div><div class="actions" style="margin-top:15px"><button class="primary" onclick="saveContent()">Simpan Perubahan</button><button class="secondary" onclick="resetContent()">Reset Konten</button></div></div>
+
+<div id="orders" class="panelview"><h1>Pesanan</h1><p class="muted">Contoh struktur marketplace untuk menerima dan memproses order.</p><table class="table"><tr><th>ID</th><th>Pelanggan</th><th>Total</th><th>Status</th><th>Aksi</th></tr><tr><td>#SB-1008</td><td>Andi</td><td>Rp 39.000</td><td><b>Diproses</b></td><td><button class="secondary" onclick="alert('Pesanan ditandai selesai.')">Selesaikan</button></td></tr><tr><td>#SB-1007</td><td>Siti</td><td>Rp 52.000</td><td>Menunggu</td><td><button class="secondary" onclick="alert('Pesanan diterima.')">Terima</button></td></tr></table></div>
+
+<div id="finance" class="panelview"><h1>Keuangan</h1><div class="stats"><div class="stat">Omzet<strong>Rp 1,25 jt</strong></div><div class="stat">Modal<strong>Rp 650 rb</strong></div><div class="stat">Laba<strong>Rp 600 rb</strong></div><div class="stat">Margin<strong>48%</strong></div></div><div class="notice">Fitur berikutnya dapat dihubungkan ke database agar laporan penjualan, HPP, laba-rugi, dan transaksi benar-benar real-time.</div><h3>Catatan Keuangan</h3><div class="formgrid"><label class="field"><span>Pemasukan</span><input placeholder="Rp 0"></label><label class="field"><span>Pengeluaran</span><input placeholder="Rp 0"></label><label class="field full"><span>Keterangan</span><textarea placeholder="Contoh: beli kopi, susu, botol..."></textarea></label></div><button class="primary" style="margin-top:12px" onclick="alert('Catatan demo tersimpan.')">Simpan Catatan</button></div>
+
+<div id="settings" class="panelview"><h1>Pengaturan Toko</h1><div class="toggle"><span>Mode gelap</span><button class="secondary" onclick="toggleDark()">Ubah</button></div><div class="toggle"><span>Bahasa</span><select onchange="alert('Bahasa '+this.value+' dipilih.')" style="padding:8px;border:1px solid var(--line);border-radius:10px"><option>Indonesia</option><option>English</option></select></div><div class="toggle"><span>Status toko</span><b style="color:#1d7b43">● Online</b></div><div class="notice">Identitas brand menggunakan logo Solin Beans yang sudah disiapkan. Untuk produksi, tambahkan autentikasi seller dan database/backend agar dashboard aman dan bisa diakses dari banyak perangkat.</div></div>
+</section>
+</div>
+</section>
+</main>
+
+<button class="cartbar" onclick="openCart()">🛒 Keranjang <span id="cartCount2">0</span></button>
+<footer>© 2026 Solin Beans • Coffee from Home, for Home</footer>
+
+<div class="modal" id="productModal"><div class="modalbox"><div class="sectionhead"><h2 style="margin:0">Tambah / Edit Produk</h2><button class="secondary" onclick="closeProductModal()">✕</button></div><div class="formgrid"><input type="hidden" id="editId"><label class="field"><span>Nama produk</span><input id="pName"></label><label class="field"><span>Harga</span><input id="pPrice" type="number"></label><label class="field"><span>Stok</span><input id="pStock" type="number"></label><label class="field"><span>Kategori</span><input id="pCat" placeholder="Coffee"></label><label class="field full"><span>Deskripsi</span><textarea id="pDesc"></textarea></label><label class="field full"><span>Foto produk</span><input id="pImage" type="file" accept="image/*" onchange="previewProductImage(event)"></label><div class="field full"><img id="pPreview" style="width:100%;height:160px;object-fit:cover;border-radius:14px;background:#edf3ee" src="logo.svg"></div></div><div class="actions" style="margin-top:15px"><button class="primary" onclick="saveProduct()">Simpan Produk</button><button class="secondary" onclick="closeProductModal()">Batal</button></div></div></div>
+
+<div class="modal" id="cartModal"><div class="modalbox"><div class="sectionhead"><h2 style="margin:0">Keranjang</h2><button class="secondary" onclick="closeCart()">✕</button></div><div id="cartItems"></div><div style="border-top:1px solid var(--line);margin-top:15px;padding-top:15px"><b>Total: <span id="cartTotal">Rp 0</span></b></div><button class="primary" style="width:100%;margin-top:15px" onclick="checkout()">Checkout</button></div></div>
+
+<script>
+const defaultProducts=[
+{id:1,name:"Kopi Susu Aren",price:13000,stock:50,cat:"Best Seller",desc:"Kopi susu creamy dengan manis gula aren yang seimbang.",image:"logo.svg"},
+{id:2,name:"Americano",price:12000,stock:40,cat:"Coffee",desc:"Kopi dengan karakter kuat dan clean.",image:"logo.svg"},
+{id:3,name:"Kopi Susu Original",price:13000,stock:35,cat:"Coffee",desc:"Perpaduan kopi dan susu yang lembut untuk teman aktivitas.",image:"logo.svg"}
+];
+let products=JSON.parse(localStorage.getItem("sb_products")||"null")||defaultProducts;
+let cart=JSON.parse(localStorage.getItem("sb_cart")||"[]");
+let content=JSON.parse(localStorage.getItem("sb_content")||"null")||{title:"Kopi dari Rumah,<br>untuk Pulang.",text:"Solin Beans hadir dari cerita keluarga, diracik dengan rasa yang hangat dan dibuat untuk menemani setiap perjalanan.",hero:"logo.svg"};
+let pendingImage="logo.svg", pendingHero=content.hero;
+
+const rupiah=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
+function persist(){localStorage.setItem("sb_products",JSON.stringify(products));localStorage.setItem("sb_cart",JSON.stringify(cart));}
+function renderProducts(){
+ let q=(document.getElementById("search").value||"").toLowerCase();
+ document.getElementById("products").innerHTML=products.filter(p=>(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(q)).map(p=>`
+ <article class="card"><div class="productimg"><img src="${p.image}"></div><div class="productbody"><div class="small muted">${p.cat}</div><h3>${p.name}</h3><p class="small muted">${p.desc}</p><div class="row"><span class="price">${rupiah(p.price)}</span><span class="small muted">Stok ${p.stock}</span></div><button class="primary" style="width:100%;margin-top:12px" onclick="addCart(${p.id})">Tambah ke Keranjang</button></div></article>`).join("");
+}
+function renderAdmin(){
+ document.getElementById("productStat").textContent=products.length;
+ document.getElementById("productAdminList").innerHTML=products.map(p=>`<div class="card" style="display:flex;margin-bottom:12px;padding:12px;gap:14px;align-items:center"><img src="${p.image}" style="width:90px;height:75px;object-fit:cover;border-radius:12px"><div style="flex:1"><b>${p.name}</b><div class="muted small">${rupiah(p.price)} • stok ${p.stock}</div></div><button class="secondary" onclick="editProduct(${p.id})">Edit</button><button class="secondary danger" onclick="deleteProduct(${p.id})">Hapus</button></div>`).join("");
+}
+function addCart(id){let p=products.find(x=>x.id===id);let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});persist();updateCart();alert(p.name+" ditambahkan ke keranjang.");}
+function updateCart(){let count=cart.reduce((a,x)=>a+x.qty,0);document.getElementById("cartCount").textContent=count;document.getElementById("cartCount2").textContent=count}
+function openCart(){document.getElementById("cartModal").classList.add("show");let total=0;document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>{let p=products.find(y=>y.id===x.id);total+=p.price*x.qty;return `<div class="row" style="justify-content:space-between;padding:10px 0"><span>${p.name} × ${x.qty}</span><b>${rupiah(p.price*x.qty)}</b></div>`}).join(""):"<p class='muted'>Keranjang masih kosong.</p>";document.getElementById("cartTotal").textContent=rupiah(total)}
+function closeCart(){document.getElementById("cartModal").classList.remove("show")}
+function checkout(){if(!cart.length)return alert("Keranjang masih kosong.");alert("Checkout demo berhasil. Pada versi produksi tombol ini bisa dihubungkan ke WhatsApp/payment gateway/database.");cart=[];persist();updateCart();closeCart()}
+function showAdmin(){document.getElementById("store").classList.add("hide");document.getElementById("admin").classList.add("show");renderAdmin();window.scrollTo({top:0,behavior:"smooth"})}
+function showStore(){document.getElementById("admin").classList.remove("show");document.getElementById("store").classList.remove("hide");window.scrollTo({top:0,behavior:"smooth"})}
+function adminTab(id,btn){document.querySelectorAll(".panelview").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".side button").forEach(x=>x.classList.remove("active"));btn.classList.add("active")}
+function openProductModal(id=null){pendingImage="logo.svg";document.getElementById("productModal").classList.add("show");document.getElementById("editId").value="";document.getElementById("pName").value="";document.getElementById("pPrice").value="";document.getElementById("pStock").value="";document.getElementById("pCat").value="Coffee";document.getElementById("pDesc").value="";document.getElementById("pPreview").src="logo.svg";if(id)editProduct(id)}
+function closeProductModal(){document.getElementById("productModal").classList.remove("show")}
+function editProduct(id){let p=products.find(x=>x.id===id);document.getElementById("productModal").classList.add("show");document.getElementById("editId").value=p.id;document.getElementById("pName").value=p.name;document.getElementById("pPrice").value=p.price;document.getElementById("pStock").value=p.stock;document.getElementById("pCat").value=p.cat;document.getElementById("pDesc").value=p.desc;document.getElementById("pPreview").src=p.image;pendingImage=p.image}
+function previewProductImage(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{pendingImage=r.result;document.getElementById("pPreview").src=r.result};r.readAsDataURL(f)}
+function saveProduct(){let id=Number(document.getElementById("editId").value);let obj={id:id||Date.now(),name:document.getElementById("pName").value||"Produk Baru",price:Number(document.getElementById("pPrice").value)||0,stock:Number(document.getElementById("pStock").value)||0,cat:document.getElementById("pCat").value||"Coffee",desc:document.getElementById("pDesc").value||"",image:pendingImage};if(id)products=products.map(p=>p.id===id?obj:p);else products.push(obj);persist();renderProducts();renderAdmin();closeProductModal()}
+function deleteProduct(id){if(confirm("Hapus produk ini?")){products=products.filter(p=>p.id!==id);persist();renderProducts();renderAdmin()}}
+function uploadHero(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{pendingHero=r.result;document.getElementById("heroPreview").src=r.result};r.readAsDataURL(f)}
+function saveContent(){content.title=document.getElementById("setHeroTitle").value;content.text=document.getElementById("setHeroText").value;content.hero=pendingHero;localStorage.setItem("sb_content",JSON.stringify(content));applyContent();alert("Tampilan web berhasil disimpan.")}
+function resetContent(){content={title:"Kopi dari Rumah,<br>untuk Pulang.",text:"Solin Beans hadir dari cerita keluarga, diracik dengan rasa yang hangat dan dibuat untuk menemani setiap perjalanan.",hero:"logo.svg"};localStorage.setItem("sb_content",JSON.stringify(content));applyContent();loadEditor()}
+function applyContent(){document.getElementById("heroTitle").innerHTML=content.title;document.getElementById("heroText").textContent=content.text;document.getElementById("heroImage").src=content.hero;document.getElementById("heroPreview").src=content.hero}
+function loadEditor(){document.getElementById("setHeroTitle").value=content.title.replace("<br>","\n");document.getElementById("setHeroText").value=content.text;pendingHero=content.hero}
+function scrollToMenu(){document.querySelector(".section").scrollIntoView({behavior:"smooth"})}
+function toggleDark(){document.body.classList.toggle("dark");localStorage.setItem("sb_dark",document.body.classList.contains("dark"))}
+if(localStorage.getItem("sb_dark")==="true")document.body.classList.add("dark");
+applyContent();loadEditor();renderProducts();renderAdmin();updateCart();
+</script>
+</body>
+</html>
